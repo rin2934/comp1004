@@ -1,0 +1,4 @@
+const SUPABASE_URL  = 'https://nhticjcducyhlozkogic.supabase.co';
+const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5odGljamNkdWN5aGxvemtvZ2ljIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzYwNzkzNTgsImV4cCI6MjA5MTY1NTM1OH0.uADtQ6mUiU173zR39Y7jpSgpbRXGC8lh5HcSGZJ5_nE';
+
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON);

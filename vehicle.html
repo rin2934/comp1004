@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+<head>
+    <meta charset = "UTF-8">
+    <meta name = "viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vehicle Search</title>
+
+    <link rel="stylesheet" href="css/styles.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+    <script src="js/config.js"></script>
+    <script src ="js/vehicle.js" defer></script>
+</head>
+
+<body>
+<div id="container">
+    <header>
+        <h1>Vehicle Search</h1>
+        <nav>
+            <ul class="navigation">
+                <li><a href="index.html">People search</a></li>
+                <li><a href="vehicle.html">Vehicle search</a></li>
+                <li><a href= "add-vehicle.html">Add a vehicle</a></li>
+            </ul>
+        </nav>
+        <button onclick="resetDatabase()">Reset</button>
+    </header>
+
+    <!--The sidebar-->
+    <aside>
+        <img src="images/Vehicle.jpg" alt ="Car system vehicle page image" width = "100%">
+    </aside>
+
+    <!--The main body-->
+    <main>
+        <h2>Vehicle search</h2>
+        <p>Enter a full or partial registration number to see the vehicle details</p>
+        <form id="search-form" onsubmit="searchVehicle(event)" novalidate>
+            <div class="form-group">
+                <label for="rego">Vehicle registration number </label>
+                <input type="text" id="rego" name="rego" placeholder="e.g. JKM24JI"/>
+            </div>
+            <button type="submit">Submit</button>
+        </form>
+        <p id="message"></p>
+        <div id="results"></div>
+    </main>
+
+    <footer>
+        <p> psyin2 Project-COMP1004 Coursework </p>
+    </footer>
+
+</div>
+</body>
+</html>

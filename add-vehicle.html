@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>  
+    <meta charset = "UTF-8">
+    <meta name = "viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add a vehicle</title>
+    <link rel="stylesheet" href="css/styles.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/addvehicle.js" defer></script>
+</head>
+<body>
+<div id="container">
+    <header>
+        <h1>Add vehicle</h1>
+        <nav>
+            <ul class="navigation">
+                <li><a href="index.html">People search</a></li>
+                <li><a href="vehicle.html">Vehicle search</a></li>
+                <li><a href= "add-vehicle.html">Add a vehicle</a></li>
+            </ul>
+        </nav>
+        <button onclick="resetDatabase()">Reset</button>
+    </header> 
+
+    <!--The sidebar-->
+    <aside>
+        <img src="images/addvehicle.jpg" alt ="Car system add-vehicle page image" width = "100%">
+    </aside>  
+    <main>
+        <section aria-labelledby="vehicle heading">
+            <h2>Vehicle details</h2>
+            <p>Fill in the vehicle details below, then search for an owner. You can select an existing person or add a new one</p>
+            <form id="search-form" onsubmit="searchVehicle(event)" novalidate>
+                <div class="form-group">
+                    <label for="rego">Registration number </label>
+                    <input type="text" id="rego" name="rego" placeholder="e.g. JKM24JI"/>
+                </div>
+                <div class="form-group">
+                    <label for="model">Model</label>
+                    <input type="text" id="model" name="model" placeholder="e.g. Benz"/>
+                </div>
+                <div class="form-group">
+                    <label for="colour">Colour </label>
+                    <input type="text" id="colour" name="colour" placeholder="e.g. White"/>
+                </div>
+                <div class="form-group">
+                    <label for="make">Make</label>
+                    <input type="text" id="make" name="make" placeholder="e.g. Toyota"/>
+                </div>
+
+                <button type="submit">Submit</button>
+            </form>
+            <p id="message" aria-live="polite" aria-atomic="true"></p>
+            <div id="results" aria-live="polite" aria-label="Search results"></div>
+        </section>
+
+        <section aria-labelledby="owner heading">
+            <h2>Owner details ></h2>
+            <div class="form-group">
+                <label for="owner">Owner name </label>
+                <input type="text" id="owner" name="owner" placeholder="Enter name...." oninput="toggleCheckOwner()"/>
+            </div>
+            <button type="button" id="check-owner" disabled onclick="checkOwner()">Check Owner</button>
+            <div id="owner-results" aria-live="polite" aria-label="Owner search results"></div>
+            <button type="button" id="new-owner" onclick="showNewForm()" disabled>New owner</button>
+        </section>
+
+
+         <section aria-labelledby="New-owner">
+            <h2> New Owner details ></h2>
+            <div class="form-group">
+                <label for="name">Full name</label>
+                <input type="text" id="name" name="name" placeholder="Enter name...."/>
+            </div>
+
+             <div class="form-group">
+                <label for="address">Address</label>
+                <input type="text" id="address" name="addresss" placeholder="Enter address...."/>
+            </div>
+
+             <div class="form-group">
+                <label for="dob">Date of birth</label>
+                <input type="date" id="dob" name="dob" placeholder="Enter date of birth...."/>
+            </div>
+
+             <div class="form-group">
+                <label for="license">Drving licence number</label>
+                <input type="text" id="licence" name="licence" placeholder="Enter driving licence number...."/>
+            </div>
+
+             <div class="form-group">
+                <label for="expire">Licence expiry date</label>
+                <input type="date" id="expire" name="expire" placeholder="Enter expiry date...."/>
+            </div>
+
+            <button type="button" id="addowner" disabled onclick="checkOwner()">Check Owner</button>
+            <p id="message-owner" aria-live="polite" aria-atomic="true"></p>
+        </section>
+
+        <section aria-label="Add vehicle">
+            <button type = "button" onclick="addVehicle()"> Add vehicle</button>
+            <p id="message-vehicle" aria-live="polite" aria-atomic="true"></p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p> psyin2 Project-COMP1004 Coursework </p>
+    </footer>
+</div>
+
+</body>
+</html>
